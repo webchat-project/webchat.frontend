@@ -1,26 +1,24 @@
-import React, { useState } from 'react'
-import MainTopBar from './MainTopBar'
+import React, { useState } from "react";
+import MainTopBar from "./MainTopBar";
 
-import DefaultMessage from '../message/DefaultMessage'
-import MessageContainer from '../message/MessageContainer'
-import MessageInputBox from '../message/MessageInputBox'
-import { messageList } from '../../xyz/messageList'
+import DefaultMessage from "../message/DefaultMessage";
+import MessageContainer from "../message/MessageContainer";
+import MessageInputBox from "../message/MessageInputBox";
 
-export default function MainSection() {
-
-  const [show, setShow] = useState(true);
-
+export default function MainSection({ data }) {
   return (
     <>
-      {show ? <DefaultMessage /> : (
+      {data.messages.length === 0 ? (
+        <DefaultMessage />
+      ) : (
         <>
-          <MainTopBar />
+          <MainTopBar user={data.user[0][0]} />
           <div id="message-container">
-            <MessageContainer messageList={messageList.data} />
+            <MessageContainer messageList={data.messages[0]} />
           </div>
           <MessageInputBox />
         </>
       )}
     </>
-  )
+  );
 }
