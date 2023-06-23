@@ -31,7 +31,7 @@ export default function SideSection({
   jwt,
 }) {
   // Liste chat e contatti
-  const [profile, setProfile] = useState({ data: [] });
+  const [profile, setProfile] = useState({ firstName: '', lastName: '', email: '', image: '' });
   const [chatList, setChatList] = useState({ data: [] });
   const [contactList, setContactList] = useState({ data: [] });
   const [requestList, setRequestList] = useState({ sent: [], received: [] });
@@ -47,9 +47,10 @@ export default function SideSection({
   const getProfile = async () => {
     try {
       const response = await axios.get(backend + '/users/profile', config);
-      console.log('1Profile: ' + JSON.stringify(profile));
-      setProfile(response.data);
-      console.log('2Profile: ' + JSON.stringify(response.data));
+      console.log(response)
+      setProfile(response.data)
+      const base64String = btoa(String.fromCharCode(...new Uint8Array(response.data.image.data.data)));
+      setProfile(prevValue => { return { ...prevValue, image: `data:image/png;base64,${base64String}` }; })
     } catch (error) {
       console.error(error);
     }
@@ -125,12 +126,15 @@ export default function SideSection({
 
   // Ottengo i dati all'avvio e seleziono il pulsante chat nella topbar
   useEffect(() => {
-    getProfile();
     getChatList();
     getContactList();
     getRequestList();
     setTopBarOnLoad();
   }, []);
+
+  useEffect(()=>{
+    getProfile();
+  }, [])
 
   // Metodo che si attiva quando si clicca su una chat
   const handleChatClick = id => {

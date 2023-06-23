@@ -116,7 +116,7 @@ export default function ProfileContainer({ profile }) {
   }
 
   // Metodo per importare l'immagine di profilo default se l'account ne è privo
-  const [imageProfile, setImageProfile] = useState("profile.png");
+  /*const [imageProfile, setImageProfile] = useState("profile.png");
   const handleChangeProfile = (image) => {
     if (image === "") {
       setImageProfile("profile.png");
@@ -126,7 +126,7 @@ export default function ProfileContainer({ profile }) {
   };
   useEffect(() => {
     handleChangeProfile(profile.image);
-  }, [imageProfile]);
+  }, [imageProfile]);*/
 
   // UseState per mostrare info utente o schermata di personalizzazione
   const [custom, setCustom] = useState(false)
@@ -140,7 +140,7 @@ export default function ProfileContainer({ profile }) {
       {custom === false ?
         <>
           <div id="image-container">
-            <img id="profile-image" alt="img" src={imageProfile}></img>
+            <img id="profile-image" alt="img" src={profile.image}></img>
           </div>
           <h3>{profile.firstName} {profile.lastName}</h3>
           <p>{profile.email}</p>
