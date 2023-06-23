@@ -1,27 +1,11 @@
 import React, { useState, useEffect } from "react";
 
 export default function ContactDelete({ contact }) {
-
-  // Metodo per importare l'immagine di profilo default se l'account ne è privo
-  const [profile, setProfile] = useState("profile.png")
-
-  const handleProfile = (contact) => {
-    if (contact.image.trim() === "") {
-      setProfile("profile.png")
-    } else {
-      setProfile(contact.image)
-    }
-  }
-
-  useEffect(() => {
-    handleProfile(contact);
-  }, [contact]);
-
   // Se true, vengono mostrati i due pulsanti annulla e invia
   const [addOption, setAddOption] = useState(false);
 
   // Al click sul contatto appaiono due pulsanti per annullare o inviare la richiesta
-  const handleClick = () => {
+  const handleClick = (id) => {
     setAddOption(true)
   }
 
@@ -34,31 +18,45 @@ export default function ContactDelete({ contact }) {
 
   // Metodo al click su invia, procede ad inviare la richiesta al backend
   const handleSend = () => {
-    console.log("Invio richiesta per aggiungere " + contact.chatId)
+    console.log("Invio richiesta per aggiungere " + contact.userId)
     handleAbort();
   }
 
+  // Metodo per importare l'immagine di profilo default se l'account ne è privo
+  const [profile, setProfile] = useState("profile.png")
+
+  const handleProfile = (contact) => {
+    if (contact.image === "") {
+      setProfile("profile.png")
+    } else {
+      setProfile(contact.image)
+    }
+  }
+
+  useEffect(() => {
+    handleProfile(contact);
+  }, [contact]);
 
   return (
-    <div id={"contact: " + contact.chatId} className="contact-button" onClick={handleClick}>
+    <div id={"contact: " + contact.id} className="contact-button" onClick={handleClick}>
       <div className="contact-button-container">
         <div className="image-container">
           <img alt="img" src={profile}></img>
         </div>
         <div className="text-container">
           <h3>{contact.firstName} {contact.lastName}</h3>
+          {addOption === true ? <>
+            <div className="feature-confirm-contact-button">
+              <button id="abort-delete-contact-button" onClick={handleAbort}>
+                Annulla
+              </button>
+              <button id="confirm-delete-contact-button" onClick={handleSend}>
+                Elimina
+              </button>
+            </div>
+          </> :
+            <></>}
         </div>
-        {addOption === true ? <>
-          <div id="feature-contact-button">
-            <button id="abort-feature-contact-button" onClick={handleAbort}>
-              Annulla
-            </button>
-            <button id="confirm-feature-contact-button" onClick={handleSend}>
-              Aggiungi
-            </button>
-          </div>
-        </> :
-          <></>}
       </div>
     </div>
   );
