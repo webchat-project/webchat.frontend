@@ -14,37 +14,33 @@ export default function MessageInputBox({ handleSubmit }) {
     setMessageInput('');
   };
 
-  const handleEmojiPickerHideShow=()=>{
+  // Metodo per mostrare o nascondere emoji picker
+  const handleEmojiPickerHideShow = () => {
     setShowEmojiPicker(!showEmojiPicker);
   }
 
-  const handleEmojiClick = (event)=>{
-    //let message = messageInput;
-   // message += event.emoji;
-    setMessageInput(preValue => preValue += event.emoji );
+  // Metodo per aggiungere l'emoji in input
+  const handleEmojiClick = (event) => {
+    setMessageInput(preValue => preValue += event.emoji);
   }
 
-
   return (
-    
-    
-    <div id="message-input-container">
-        
-      <form onSubmit={handleFormSubmit} id="form-input-container">
-      <BsEmojiSmileFill className="emoji-button" onClick={handleEmojiPickerHideShow}/>
-      {showEmojiPicker &&  <Picker className="emoji-picker"  onEmojiClick={handleEmojiClick} /> }
-        <input
-          id="message-input"
-          type="text"
-          value={messageInput}
-          placeholder="Scrivi un messaggio"
-          onChange={e => setMessageInput(e.target.value)}
-        ></input>
-        <button id="message-sender" disabled={messageInput.trim() === ''}>
-          <span className="material-symbols-outlined">send</span>
-        </button>
-      </form>
-    </div>
-
+    <>
+      {showEmojiPicker ? <div id="emoji-picker"><Picker onEmojiClick={handleEmojiClick} /></div> : <></>}
+      <div id="message-input-container">
+        <form onSubmit={handleFormSubmit} id="form-input-container">
+          <BsEmojiSmileFill className="emoji-button" onClick={handleEmojiPickerHideShow} />
+          <input
+            id="message-input"
+            type="text"
+            value={messageInput}
+            placeholder="Scrivi un messaggio"
+            onChange={e => setMessageInput(e.target.value)}></input>
+          <button id="message-sender" disabled={messageInput.trim() === ''}>
+            <span className="material-symbols-outlined">send</span>
+          </button>
+        </form>
+      </div>
+    </>
   );
 }
