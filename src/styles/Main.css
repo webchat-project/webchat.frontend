@@ -27,7 +27,7 @@
 
 #last-access {
   margin: 0px;
-  font-size: 14px;
+  font-size: 12px;
   white-space: pre;
 }
 
@@ -45,6 +45,7 @@
 }
 
 #side-menu:hover {
+  cursor: pointer;
   background-color: var(--button-hover);
   border: 1px solid var(--border);
 }
